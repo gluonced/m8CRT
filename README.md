@@ -95,7 +95,7 @@ Read a service's log, for example the audio router's:
 journalctl -u m8crt-audio-router -b
 ```
 
-**No picture on the CRT.** Check the cable wiring and CRT input. Rerun the installer to check the TV standard (NTSC or PAL).
+**No picture on the CRT.** Check that you're running Bullseye versus Trixie or Bookworm OS. Also check the 3.5mm adapter/cable wiring and CRT input. Rerun the installer to check the TV standard (NTSC or PAL).
 
 **HDMI stopped working.** This is expected with composite video on. To undo it, connect over SSH and restore the original boot files. On Bookworm and Trixie, use `/boot/firmware/` instead of `/boot/`:
 
