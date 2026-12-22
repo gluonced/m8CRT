@@ -1047,6 +1047,35 @@ EOF
 echo "=== m8CRT setup ==="
 echo
 
+printf '\033[1;91m'          # bold bright red
+cat <<'EOF'
+
+######################################################################
+
+ #   #   ###   ####   #   #  #####  #   #   ####  #
+ #   #  #   #  #   #  ##  #    #    ##  #  #      #
+ # # #  #####  ####   # # #    #    # # #  #  ##  #
+ ## ##  #   #  #  #   #  ##    #    #  ##  #   #
+ #   #  #   #  #   #  #   #  #####  #   #   ####  #
+
+   ENABLE SSH BEFORE YOU CONTINUE!
+
+   HDMI WILL BE DISABLED when composite video is turned on.
+   If the CRT shows no picture, SSH is the only way back in.
+
+   To enable SSH, stop here and run:
+
+       sudo raspi-config nonint do_ssh 0
+
+   Then check that you can log in from another computer.
+
+######################################################################
+
+EOF
+printf '\033[0m'
+ask "Press Enter once SSH is working, or Ctrl+C to stop."
+echo
+
 MODEL=$(tr -d '\0' 2>/dev/null </proc/device-tree/model)
 [[ $MODEL == *"Raspberry Pi"* ]] || die "this doesn't look like a Raspberry Pi."
 
