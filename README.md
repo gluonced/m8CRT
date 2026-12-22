@@ -127,3 +127,7 @@ sudo fuser -v /dev/snd/*
 
 - [m8c](https://github.com/laamaa/m8c) by laamaa, which displays the M8's screen
 - The [M8](https://dirtywave.com/) is made by Dirtywave. This project isn't affiliated with them.
+
+## License
+
+Copyright (c) 2026 gluonced. All rights reserved. See [LICENSE](LICENSE).
