@@ -1,6 +1,6 @@
 # m8CRT
 
-Turn a Raspberry Pi into a CRT display and audio/MIDI router for the [Dirtywave M8](https://dirtywave.com/).
+Turn a Raspberry Pi into a CRT display and audio/MIDI router for the [Dirtywave m8](https://dirtywave.com/).
 
 ![M8 song view on a Sony CRT, next to a computer running a DAW](img/preview.png)
 
