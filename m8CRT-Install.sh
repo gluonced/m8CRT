@@ -5,7 +5,7 @@
 # Everything it installs (scripts, services, settings) is contained in this file.
 # Run it again at any time to change your answers.
 #
-#   bash install.sh
+#   bash m8CRT-Install.sh
 
 LIB=/usr/local/lib/m8crt            # installed scripts
 CONF=/etc/m8crt                     # your answers
@@ -15,7 +15,7 @@ OS_RELEASE=/etc/os-release
 
 if [[ $EUID -ne 0 ]]; then
     if [[ ! -f $0 ]]; then
-        echo "Download this script first, then run: bash install.sh" >&2
+        echo "Download this script first, then run: bash m8CRT-Install.sh" >&2
         exit 1
     fi
     exec sudo bash "$0" "$@"

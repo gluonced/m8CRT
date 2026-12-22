@@ -12,7 +12,7 @@ The Pi connects to the M8 over USB and can:
 - route MIDI between the m8, a computer and other USB MIDI devices
 - use physical switches to reboot the Pi or mute the local audio output
 
-One script, `install.sh`, asks what you want and sets it up.
+One script, `m8CRT-Install.sh`, asks what you want and sets it up.
 
 > **Status:** the installer has only been tested against simulated devices so far, not on a real Pi. Use a spare SD card or back yours up first.
 
@@ -48,8 +48,8 @@ Computer audio and MIDI use the Pi 4's **USB-C port**, which is also its power i
 Plug in the M8 and any audio or MIDI devices you want to use, then run this on the Pi:
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/gluonced/m8CRT/main/install.sh
-bash install.sh
+curl -fLO https://raw.githubusercontent.com/gluonced/m8CRT/main/m8CRT-Install.sh
+bash m8CRT-Install.sh
 ```
 
 The installer asks about each feature, then offers to reboot. If m8c isn't installed, it builds it, which can take a few minutes.
