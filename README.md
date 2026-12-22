@@ -6,10 +6,10 @@ Turn a Raspberry Pi into a CRT display and audio/MIDI router for the [Dirtywave 
 
 The Pi connects to the M8 over USB and can:
 
-- show the M8's screen on a CRT television over composite video, using [m8c](https://github.com/laamaa/m8c)
-- send the M8's audio to a computer (stereo or 24-channel multitrack), a local audio interface, or both
-- send audio from a computer or audio interface into the M8
-- route MIDI between the M8, a computer and other USB MIDI devices
+- show the m8's screen on a CRT television over composite video, using [m8c](https://github.com/laamaa/m8c)
+- send the m8's audio to a computer (stereo or 24-channel multitrack), a local audio interface, or both
+- send audio from a computer or audio interface into the m8
+- route MIDI between the m8, a computer and other USB MIDI devices
 - use physical switches to reboot the Pi or mute the local audio output
 
 One script, `install.sh`, asks what you want and sets it up.
@@ -19,12 +19,12 @@ One script, `install.sh`, asks what you want and sets it up.
 ## What you need
 
 - **Raspberry Pi 4** (recommended). See [other models](#other-pi-models).
-- **Raspberry Pi OS Bullseye** (recommended). Bookworm and Trixie may work, but are less tested.
+- **Raspberry Pi OS Bullseye** (recommended). Bookworm and Trixie will work, but analog video output is deprecated.
 - **Dirtywave M8**, connected to one of the Pi's USB-A ports.
 - **CRT television** with a composite input.
 - **3.5mm TRRS to RCA cable** wired for the Raspberry Pi (see below).
 - **SSH access to the Pi.** Turning on composite video turns off HDMI on a Pi 4.
-- Optional: a USB audio interface, USB MIDI devices, and switches for the GPIO pins.
+- Optional: a USB audio interface, USB MIDI devices, and switches for the GPIO pins if you want reboot or routing switch functionality.
 
 ### Video cable
 
@@ -41,7 +41,7 @@ Many camcorder cables swap ground and video, which gives no picture or a buzzing
 
 ### Connecting to a computer
 
-Computer audio and MIDI use the Pi 4's **USB-C port**, which is also its power input. Connected this way, the computer powers the Pi and everything plugged into it, so use a port that can supply enough current.
+Computer audio and MIDI use the Pi 4's **USB-C port**, which is also its power input. Connected this way, the computer powers the Pi and everything plugged into it, so use a port that can supply enough current. It is recommended to hardwire power to the Pi through GPIO so it's not lost upon disconnecting the host computer.
 
 ## Install
 
@@ -56,9 +56,9 @@ The installer asks about each feature, then offers to reboot. If m8c isn't insta
 
 To change your answers later, run it again. Services you no longer want are removed.
 
-For multitrack audio, also set the M8's USB audio to multichannel in its own settings.
+For multitrack audio, set the M8's USB audio to multichannel in its own settings.
 
-## Switches
+## Switches (OPTIONAL)
 
 Wire each switch between a GPIO pin and a ground pin. The installer asks for **BCM GPIO numbers**, not physical pin positions.
 
@@ -79,7 +79,7 @@ Wire each switch between a GPIO pin and a ground pin. The installer asks for **B
 
 Only the services you ask for are created. Their scripts are in `/usr/local/lib/m8crt` and your answers are in `/etc/m8crt`.
 
-While audio routing is installed, desktop apps on the Pi can't use the M8 or the audio interfaces you chose, because the router needs them to itself.
+While audio routing is installed, other desktop apps on the Pi can't use the M8 or the audio interfaces you chose, because the router needs them to itself.
 
 ## Troubleshooting
 
@@ -95,7 +95,7 @@ Read a service's log, for example the audio router's:
 journalctl -u m8crt-audio-router -b
 ```
 
-**No picture on the CRT.** Check the cable wiring and that the TV is on the right input. Rerun the installer to check the TV standard (NTSC or PAL).
+**No picture on the CRT.** Check the cable wiring and CRT input. Rerun the installer to check the TV standard (NTSC or PAL).
 
 **HDMI stopped working.** This is expected with composite video on. To undo it, connect over SSH and restore the original boot files. On Bookworm and Trixie, use `/boot/firmware/` instead of `/boot/`:
 
@@ -121,12 +121,12 @@ sudo fuser -v /dev/snd/*
 
 - **Pi 5 and Zero models:** composite video is only on solder pads or an unpopulated header.
 - **Pi 400, Pi 500 and Compute Module 5:** no composite video.
-- **Pi 3B and 3B+:** composite video works, but they can't act as a USB device, so computer audio and MIDI aren't available.
+- **Pi 3B and 3B+:** composite video works, but they can't act as a USB device, so host computer audio and MIDI aren't available.
 
 ## Credits
 
-- [m8c](https://github.com/laamaa/m8c) by laamaa, which displays the M8's screen
-- The [M8](https://dirtywave.com/) is made by Dirtywave. This project isn't affiliated with them.
+- [m8c](https://github.com/laamaa/m8c) by laamaa, which displays the m8's screen
+- The [m8](https://dirtywave.com/) is made by Dirtywave. This project isn't affiliated with them.
 
 ## License
 
